@@ -9,7 +9,13 @@ const games = defineCollection({
     image: z.string(),
     url: z.string().url().optional(),
     description: z.string().optional(),
-    releaseDate: z.string().optional(),
+    releaseDate: z.preprocess(
+      (value) =>
+        value instanceof Date
+          ? value.toISOString().slice(0, 10)
+          : value,
+        z.string().optional(),
+      ),
     // Single-file shorthand: when set, the game is served from a themed
     // /downloads/[slug] page with this file as the direct download
     // (e.g. "/downloads/acceptance.exe"). Used when there is only one build.
